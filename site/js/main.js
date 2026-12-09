@@ -167,29 +167,4 @@ const up2=e=>{P2.delete(e.pointerId);lbs.classList.remove('moving');if(!P2.size)
 lbs.addEventListener('pointerup',up2);lbs.addEventListener('pointercancel',up2);
 lbs.addEventListener('wheel',e=>{e.preventDefault();S.s=clamp(S.s*(e.deltaY<0?1.15:.87),1,5);if(S.s===1){S.x=S.y=0}apply()},{passive:false});
 lbs.addEventListener('click',e=>{if(e.target===lbs&&S.s===1&&Math.abs(sw)<5)close()});
-
-/* ---------- Music: optional file, else soft generated ambience ---------- */
-(()=>{const btn=$('#music');let on=false,ctx,master,timer,audio,mode=null;
-  btn.classList.add('nudge');
-  const hasFile=fetch('assets/audio/theme.mp3',{method:'HEAD'}).then(r=>r.ok&&/audio/.test(r.headers.get('content-type')||'')).catch(()=>false);
-  const chords=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]];
-  const pent=[523.25,587.33,659.25,783.99,880,1046.5];
-  function synth(){
-    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
-    master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
-    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;lp.connect(master);
-    const dl=ctx.createDelay(1);dl.delayTime.value=.45;const fb=ctx.createGain();fb.gain.value=.4;dl.connect(fb);fb.connect(dl);dl.connect(lp);
-    let i=0;const env=(g,t,a,pk,end)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+a);g.gain.linearRampToValueAtTime(0,t+end)};
-    const play=()=>{const t=ctx.currentTime+.05;
-      chords[i++%4].forEach(f=>[1,2.003].forEach((k,j)=>{const o=ctx.createOscillator(),g=ctx.createGain();
-        o.type=j?'sine':'triangle';o.frequency.value=f*k/(j?1:2);env(g,t,2.6,j?.025:.06,8.4);o.connect(g);g.connect(lp);g.connect(dl);o.start(t);o.stop(t+8.6)}));
-      for(let j=0;j<4;j++){const o=ctx.createOscillator(),g=ctx.createGain(),tt=t+1+j*1.7+Math.random()*.5;
-        o.type='triangle';o.frequency.value=pent[Math.random()*pent.length|0];g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.05,tt+.02);g.gain.exponentialRampToValueAtTime(.0005,tt+2.2);
-        o.connect(g);g.connect(lp);g.connect(dl);o.start(tt);o.stop(tt+2.3)}};
-    play();timer=setInterval(play,7000);master.gain.linearRampToValueAtTime(.55,ctx.currentTime+2.5)}
-  async function start(){if(mode===null)mode=(await hasFile)?'file':'synth';
-    if(mode==='file'){audio=audio||Object.assign(new Audio('assets/audio/theme.mp3'),{loop:true,volume:.7});audio.play()}else synth()}
-  function stop(){if(mode==='file'&&audio)audio.pause();else if(ctx&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);clearInterval(timer);setTimeout(()=>ctx.suspend(),900)}}
-  btn.onclick=async()=>{btn.classList.remove('nudge');on=!on;btn.classList.toggle('on',on);btn.setAttribute('aria-label',on?'Pause music':'Play music');on?await start():stop()}
-})();
 })();

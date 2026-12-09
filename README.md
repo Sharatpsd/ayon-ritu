@@ -16,7 +16,6 @@ Open http://localhost:8765 (phone on the same Wi-Fi: http://<computer-LAN-IP>:87
 
 ## Edit
 - Text: `site/index.html`. Wedding date/time: `js/main.js` (search `2026-12-13`).
-- Music: drop an mp3 you have the rights to at `site/assets/audio/theme.mp3`; without it a soft generated ambience plays.
 - Page is `noindex` until you approve publishing.
 
 ## Status
