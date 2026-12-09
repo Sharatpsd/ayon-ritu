@@ -3,6 +3,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LITE=document.documentElement.classList.contains('lite');
 let vw=innerWidth,vh=innerHeight;
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-vh))};
 
@@ -72,16 +73,28 @@ function frame(){
   const r=count.getBoundingClientRect();
   if(r.bottom>0&&r.top<vh)cimg.style.transform=`translate3d(0,${(r.top/vh)*-4}%,0)`;
 }
-const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+function liteFrame(){ticking=false;const m=document.documentElement.scrollHeight-innerHeight;barfill.style.transform=`scaleX(${m>0?scrollY/m:0})`}
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(LITE?liteFrame:frame)}};
 addEventListener('scroll',req,{passive:true});
-addEventListener('resize',()=>{measure();req()});
-addEventListener('load',()=>{measure();req()});
-measure();frame();
+if(!LITE){addEventListener('resize',()=>{measure();req()});addEventListener('load',()=>{measure();req()});measure();frame()}
+else{
+  matchMedia('(max-width:899px),(max-height:520px)').addEventListener('change',()=>location.reload());
+  /* phone: no scroll-driven choreography; simple reveals only */
+  ['.ph3','.ftxt','.b5','.pt','.pp','.mirror','.otxt','.imang'].forEach(s=>$$(s).forEach(e=>e.classList.add('reveal')));
+}
 
 /* ---------- reveal, draw-in, chapter label ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   $$('.reveal,.fin-ph').forEach(el=>io.observe(el));
+  if(LITE){const t=$('#type');new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting&&!typed){typed=true;typeIt();ob.disconnect()}},{threshold:.6}).observe(t)}
+  /* rotate gate: wait for landscape, then unveil slowly */
+  const root=document.documentElement;
+  if(root.classList.contains('gated')){
+    const un=()=>{if(!root.classList.contains('gated'))return;sessionStorage.setItem('rot','1');root.classList.remove('gated');setTimeout(()=>root.classList.add('go'),500);scrollTo(0,0)};
+    const mq=matchMedia('(orientation:landscape)');mq.addEventListener('change',e=>{if(e.matches)un()});
+    $('#rotskip').onclick=un;
+  }
   const dio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('go');dio.unobserve(en.target)}}),{threshold:.1});
   $$('.draw').forEach(el=>dio.observe(el));
   const lab=$('#chlabel');
@@ -90,7 +103,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* ---------- falling petals + butterflies ---------- */
-if(!RM){
+if(!RM&&!LITE){
   const cv=$('#fx'),cx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,1.5);
   let W,H;const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
   const COL=['#f6a800','#ffc83d','#e8870b','#f6a800','#d62a1f','#c8201b','#ffb347'];

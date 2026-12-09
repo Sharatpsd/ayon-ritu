@@ -11,9 +11,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Jost:wght@300;400;500&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/p26.webp">
+<script>(function(){var d=document.documentElement,l=matchMedia('(max-width:899px),(max-height:520px)').matches;if(l)d.classList.add('lite');
+var g=l&&matchMedia('(pointer:coarse) and (orientation:portrait)').matches&&!sessionStorage.getItem('rot');d.classList.add(g?'gated':'go')})()</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="rot" id="rot" role="dialog" aria-label="Rotate your phone"><div class="rot-m" data-art="mandala" data-stroke="#e9c27a" aria-hidden="true"></div><div class="rot-in">
+  <svg class="rot-ph" viewBox="0 0 120 120" aria-hidden="true"><g class="rot-g"><rect x="40" y="14" width="40" height="76" rx="8" fill="none" stroke="#ffc83d" stroke-width="3"/><circle cx="60" cy="80" r="2.6" fill="#ffc83d"/><path d="M52 22H68" stroke="#ffc83d" stroke-width="2.4" stroke-linecap="round"/></g><path class="rot-ar" d="M18 92C26 108 44 116 62 114M104 34C96 14 78 6 60 8" fill="none" stroke="#e9c27a" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <p class="bn rot-bn">ফোনটি আড়াআড়ি ঘোরান</p>
+  <p class="rot-en">Please rotate your phone</p>
+  <p class="rot-sub">for the best view of our story</p>
+  <div class="mangal" data-art2="mangal" aria-hidden="true"></div>
+  <button class="rot-skip" id="rotskip" type="button">Continue in portrait</button>
+</div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="bf" id="bf1" data-art="butterfly" aria-hidden="true"></div>
 <div class="bf" id="bf2" data-art="butterfly" data-c1="#f6a800" data-c2="#c8201b" aria-hidden="true"></div>
@@ -41,12 +51,13 @@
       <h1>Against<br><em>All Odds</em></h1>
       <p class="names">Ayon <i>&amp;</i> Ritu</p>
       <p class="dates">2 August 2020 &nbsp;—&nbsp; 13 December 2026</p>
+      <div class="mangal imang" data-art2="mangal" aria-hidden="true"></div>
     </div>
     <p class="hint" id="ihint"><span></span>Scroll</p>
   </div>
 </section>
 
-<div class="dv dv1"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med" data-art="mandala" data-stroke="#e9c27a"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
+<div class="dv dv1"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med sym" data-art2="kalash"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
 
 <!-- I · THE FIRST CONVERSATION : photo 3 lit by two diyas -->
 <section class="first" id="first" data-ch="I · The first conversation">
@@ -63,7 +74,7 @@
   </div>
 </section>
 
-<div class="dv dv2"><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span><i class="med" data-art="mandala" data-stroke="#c8201b"></i><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span></div>
+<div class="dv dv2"><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span><i class="med sym" data-art2="paan"></i><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span></div>
 
 <!-- II · LOVE -->
 <section class="love" data-ch="II · Love">
@@ -73,7 +84,7 @@
       <p class="bnw reveal">ভালোবাসা</p>
       <h2 class="reveal d1">Six years<br>of <em>love.</em></h2>
       <p class="sub reveal d2">Tap or swipe the photos.</p>
-      <div class="couple reveal d2" data-art="couple" aria-hidden="true"></div>
+      <div class="couple reveal d2" data-art2="couple"></div>
     </div>
     <div class="stagewrap reveal d2">
       <div class="alp" data-art="mandala" data-stroke="#fbf3e2"></div>
@@ -86,7 +97,7 @@
   </div>
 </section>
 
-<div class="dv dv3"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med" data-art="mandala" data-stroke="#e9c27a"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
+<div class="dv dv3"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med sym" data-art2="shankha"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
 
 <!-- III · PATIENCE : the thread of six years -->
 <section class="pat" id="pat" data-ch="III · Patience">
@@ -103,7 +114,7 @@
   </div>
 </section>
 
-<div class="dv dv4"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med" data-art="mandala" data-stroke="#e9c27a"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
+<div class="dv dv4"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med sym" data-art2="kalash"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
 
 <!-- IV · CHALLENGES -->
 <section class="odds" id="odds" data-ch="IV · Challenges">
@@ -121,7 +132,7 @@
   </div>
 </section>
 
-<div class="dv dv5"><span class="band" data-art="band" data-n="10" data-stroke="#fbf3e2"></span><i class="med" data-art="mandala" data-stroke="#fbf3e2"></i><span class="band" data-art="band" data-n="10" data-stroke="#fbf3e2"></span></div>
+<div class="dv dv5"><span class="band" data-art="band" data-n="10" data-stroke="#fbf3e2"></span><i class="med sym" data-art2="paan"></i><span class="band" data-art="band" data-n="10" data-stroke="#fbf3e2"></span></div>
 
 <!-- V · SIDE BY SIDE -->
 <section class="lights" id="lights" data-ch="V · Side by side">
@@ -144,7 +155,7 @@
   </div>
 </section>
 
-<div class="dv dv6"><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span><i class="med" data-art="mandala" data-stroke="#c8201b"></i><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span></div>
+<div class="dv dv6"><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span><i class="med sym" data-art2="shankha"></i><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span></div>
 
 <!-- VI · THE PROMISE -->
 <section class="promise" id="promise" data-ch="VI · The promise">
@@ -153,7 +164,7 @@
       <p class="kicker reveal">Chapter VI</p>
       <div class="n13 reveal d1">13</div>
       <p class="pm reveal d2">December <b>2026</b></p>
-      <div class="lane" id="lane"><div class="palki" id="palki" data-art="palki"></div><span class="band" data-art="band" data-n="12" data-stroke="#c8201b"></span></div>
+      <div class="lane" id="lane"><div class="palki" id="palki" data-art2="palki"></div><span class="band" data-art="band" data-n="12" data-stroke="#c8201b"></span></div>
     </div>
     <figure class="e e1 reveal"><img src="assets/img/p01.webp" alt="Formal portrait in front of a yellow wall" loading="lazy"><figcaption>No. 01</figcaption></figure>
     <figure class="e e2 reveal d1"><img src="assets/img/p06-t.webp" alt="Looking at each other under a tree" loading="lazy"><figcaption>No. 02</figcaption></figure>
@@ -171,6 +182,7 @@
   <div class="garl g2 sway" data-art="garland" data-w="760" data-n="17" data-sag="46"></div>
   <div class="inv" id="inv" data-corners>
     <div class="invb" data-art="band" data-n="8" data-stroke="#c8201b"></div>
+    <div class="mangal" data-art2="mangal" aria-hidden="true"></div>
     <p class="bn big">শুভ বিবাহ</p>
     <div class="invm" data-art="mandala" data-stroke="#c8201b"></div>
     <p class="kicker">Chapter VII · the wedding of</p>
@@ -183,6 +195,7 @@
       <div><b id="cd-m">--</b><span>Minutes</span></div>
       <div><b id="cd-s">--</b><span>Seconds</span></div>
     </div>
+    <div class="pa" data-art2="pa" data-n="7"></div>
     <div class="dya dl" data-art="diya"></div><div class="dya dr" data-art="diya"></div>
   </div>
 </section>
@@ -202,7 +215,7 @@
     <h2 class="reveal d1">And now,<br><em>a wedding.</em></h2>
     <p class="fin-n reveal d2">Ayon <i>&amp;</i> Ritu</p>
     <p class="fin-d reveal d2">13 December 2026</p>
-    <div class="fin-c reveal d2" data-art="couple" aria-hidden="true"></div>
+    <div class="fin-c reveal d2" data-art2="couple"></div>
   </div>
 </section>
 </main>
@@ -215,6 +228,7 @@
   <span class="lb-c" id="lbc"></span>
 </div>
 <script src="js/art.js"></script>
+<script src="js/art2.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
