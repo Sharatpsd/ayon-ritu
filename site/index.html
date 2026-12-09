@@ -5,28 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Against All Odds — Ayon &amp; Ritu</title>
 <meta name="description" content="Six years of love, patience and challenges. Wedding: 13 December 2026.">
-<meta name="theme-color" content="#0d0b14">
+<meta name="theme-color" content="#2a0610">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Jost:wght@300;400;500&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/p13.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="bf" id="bf1" data-art="butterfly" aria-hidden="true"></div>
+<div class="bf" id="bf2" data-art="butterfly" data-c1="#f6a800" data-c2="#c8201b" aria-hidden="true"></div>
 <div class="bar"><i id="barfill"></i></div>
 <div class="chlabel" id="chlabel" aria-hidden="true"></div>
 <button class="music" id="music" aria-label="Play music"><span class="eq"><i></i><i></i><i></i><i></i></span><em>Music</em></button>
 
 <main>
-<!-- 0 · INTRO : portrait → landscape -->
+<!-- PROLOGUE : portrait → landscape -->
 <section class="intro" id="intro" data-ch="Prologue">
   <div class="stage" id="istage">
-    <p class="itop" id="itop">Against All Odds</p>
-    <div class="frame" id="iframe">
-      <img class="a" src="assets/img/p13.webp" alt="Ayon and Ritu by the river, looking at each other" fetchpriority="high">
-      <img class="b" src="assets/img/p18.webp" alt="Ayon and Ritu against a sky of clouds">
-      <div class="shade"></div>
+    <div class="mand-bg" id="mandbg" data-art="mandala" data-stroke="#f4d9a8"></div>
+    <div class="garl g1 sway" data-art="garland" data-w="760" data-n="17" data-sag="46"></div>
+    <div class="garl g2 sway" data-art="garland" data-w="760" data-n="17" data-sag="46"></div>
+    <p class="itop" id="itop">Against All Odds<span class="bn">ভালোবাসার গল্প</span></p>
+    <div class="fwrap" id="fwrap">
+      <div class="frame" id="iframe">
+        <img class="a" src="assets/img/p13.webp" alt="Ayon and Ritu by the river, looking at each other" fetchpriority="high">
+        <img class="b" src="assets/img/p18.webp" alt="Ayon and Ritu against a sky of clouds">
+        <div class="shade"></div>
+      </div>
+      <div class="fo" id="fo" data-corners></div>
     </div>
     <div class="icap" id="icap">
       <p class="eyebrow">A love story</p>
@@ -38,42 +47,56 @@
   </div>
 </section>
 
-<!-- I · FIRST CONVERSATION -->
-<section class="begin" data-ch="I · The first conversation">
-  <div class="begin-in">
-    <figure class="b3 reveal"><img src="assets/img/p03.webp" alt="Black and white: he smiles toward her, she looks down smiling" loading="lazy"></figure>
-    <figure class="b5 reveal d2"><img src="assets/img/p05.webp" alt="Two joined hands with a gold ring" loading="lazy"></figure>
-    <div class="btxt">
-      <p class="kicker reveal">Chapter I</p>
-      <h2 class="bigdate reveal d1"><span>2</span> August <span>2020</span></h2>
+<div class="dv dv1"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med" data-art="mandala" data-stroke="#e9c27a"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
+
+<!-- I · THE FIRST CONVERSATION : photo 3 lit by two diyas -->
+<section class="first" id="first" data-ch="I · The first conversation">
+  <div class="first-stage" id="fstage">
+    <figure class="ph3" id="ph3"><img src="assets/img/p03.webp" alt="Black and white: he smiles toward her, she looks down smiling" loading="lazy"><div class="vg"></div></figure>
+    <div class="dya dl" data-art="diya"></div><div class="dya dr" data-art="diya"></div>
+    <div class="ftxt" id="ftxt">
+      <p class="kicker">Chapter I</p>
+      <h2 class="bigdate"><span>2</span> August <span>2020</span></h2>
       <p class="type" id="type" data-text="The first conversation."></p>
+      <p class="after" id="after">Six years began here.</p>
     </div>
+    <figure class="b5" id="b5"><img src="assets/img/p05.webp" alt="Two joined hands with a gold ring" loading="lazy"></figure>
   </div>
 </section>
+
+<div class="dv dv2"><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span><i class="med" data-art="mandala" data-stroke="#c8201b"></i><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span></div>
 
 <!-- II · LOVE -->
 <section class="love" data-ch="II · Love">
   <div class="love-in">
     <div class="ltxt">
       <p class="kicker reveal">Chapter II</p>
+      <p class="bnw reveal">ভালোবাসা</p>
       <h2 class="reveal d1">Six years<br>of <em>love.</em></h2>
       <p class="sub reveal d2">Tap or swipe the photos.</p>
+      <div class="couple reveal d2" data-art="couple" aria-hidden="true"></div>
     </div>
-    <div class="stack reveal d2" id="stack">
-      <figure class="card"><img src="assets/img/p07.webp" alt="Close selfie in red, blue lattice behind" draggable="false"></figure>
-      <figure class="card"><img src="assets/img/p08.webp" alt="A kiss on the forehead" draggable="false"></figure>
-      <figure class="card"><img src="assets/img/p20.webp" alt="Heads together under a tree" draggable="false"></figure>
+    <div class="stagewrap reveal d2">
+      <div class="alp" data-art="mandala" data-stroke="#fbf3e2"></div>
+      <div class="stack" id="stack">
+        <figure class="card"><img src="assets/img/p07.webp" alt="Close selfie in red, blue lattice behind" draggable="false"></figure>
+        <figure class="card"><img src="assets/img/p08.webp" alt="A kiss on the forehead" draggable="false"></figure>
+        <figure class="card"><img src="assets/img/p20.webp" alt="Heads together under a tree" draggable="false"></figure>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- III · PATIENCE : horizontal journey -->
+<div class="dv dv3"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med" data-art="mandala" data-stroke="#e9c27a"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
+
+<!-- III · PATIENCE : the thread of six years -->
 <section class="pat" id="pat" data-ch="III · Patience">
   <div class="pat-stage">
     <div class="track" id="track">
-      <div class="pt intro-t"><p class="kicker">Chapter III</p><h2>Six years<br>of <em>patience.</em></h2></div>
+      <svg class="thread" id="thread" aria-hidden="true"><path id="threadp" pathLength="1" fill="none" stroke="#f4d9a8" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="pt intro-t"><p class="kicker">Chapter III</p><p class="bnw">ধৈর্য</p><h2>Six years<br>of <em>patience.</em></h2></div>
       <figure class="pp tall"><img data-par="30" src="assets/img/p11.webp" alt="Selfie by the lake" loading="lazy"></figure>
-      <div class="word" data-par="-60">patience</div>
+      <div class="word" data-par="-60">ধৈর্য</div>
       <figure class="pp wide"><img data-par="40" src="assets/img/p22.webp" alt="Roadside selfie at dusk" loading="lazy"></figure>
       <div class="pt quote"><p>Some things are<br>worth waiting for.</p></div>
       <figure class="pp tall s"><img data-par="30" src="assets/img/p17.webp" alt="Heads together in the park" loading="lazy"></figure>
@@ -81,12 +104,15 @@
   </div>
 </section>
 
+<div class="dv dv4"><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span><i class="med" data-art="mandala" data-stroke="#e9c27a"></i><span class="band" data-art="band" data-n="10" data-stroke="#e9c27a"></span></div>
+
 <!-- IV · CHALLENGES -->
 <section class="odds" id="odds" data-ch="IV · Challenges">
   <div class="odds-stage">
+    <div class="dya dl" data-art="diya"></div><div class="dya dr" data-art="diya"></div>
     <div class="mirror" id="mirror">
-      <div class="rim"></div>
-      <img src="assets/img/p12.webp" alt="Their reflection in a motorbike side mirror" loading="lazy">
+      <div class="mring" data-art="mandala" data-stroke="#e9c27a"></div>
+      <div class="mshape"><div class="rim"></div><img src="assets/img/p12.webp" alt="Their reflection in a motorbike side mirror" loading="lazy"></div>
     </div>
     <div class="otxt">
       <p class="kicker">Chapter IV</p>
@@ -96,30 +122,39 @@
   </div>
 </section>
 
-<!-- V · LIGHTS -->
+<div class="dv dv5"><span class="band" data-art="band" data-n="10" data-stroke="#fbf3e2"></span><i class="med" data-art="mandala" data-stroke="#fbf3e2"></i><span class="band" data-art="band" data-n="10" data-stroke="#fbf3e2"></span></div>
+
+<!-- V · SIDE BY SIDE -->
 <section class="lights" id="lights" data-ch="V · Side by side">
+  <div class="floor" data-art="mandala" data-stroke="#fbf3e2"></div>
+  <div class="strand s1 sway" data-art="strand" data-len="220"></div>
+  <div class="strand s2 sway" data-art="strand" data-len="320"></div>
+  <div class="strand s3 sway" data-art="strand" data-len="180"></div>
   <div class="glow"></div>
   <div class="lights-in">
     <div class="lhead">
       <p class="kicker reveal">Chapter V</p>
       <h2 class="reveal d1">Six years,<br><em>side by side.</em></h2>
     </div>
-    <figure class="l l1 reveal"><img src="assets/img/p10-t.webp" alt="Festival hall, purple saree" loading="lazy"></figure>
+    <figure class="l l1 reveal"><img src="assets/img/p10-t.webp" alt="Festival hall, purple saree" loading="lazy"><div class="bird" data-art="bird"></div></figure>
     <figure class="l l2 reveal d1"><img src="assets/img/p21-t.webp" alt="Night selfie under blue lights" loading="lazy"></figure>
     <figure class="l l3 reveal"><img src="assets/img/p23-t.webp" alt="Low angle under string lights" loading="lazy"></figure>
     <figure class="l l4 reveal d1"><img src="assets/img/p19-t.webp" alt="Selfie in warm festival light" loading="lazy"></figure>
-    <figure class="l l5 reveal"><img src="assets/img/p15-t.webp" alt="Selfie on a festival ground" loading="lazy"></figure>
+    <figure class="l l5 reveal"><img src="assets/img/p15-t.webp" alt="Selfie on a festival ground" loading="lazy"><div class="bird b2" data-art="bird"></div></figure>
     <figure class="l l6 reveal d1"><img src="assets/img/p25-t.webp" alt="Selfie in a temple corridor" loading="lazy"></figure>
   </div>
 </section>
 
-<!-- VI · PROMISE -->
-<section class="promise" data-ch="VI · The promise">
+<div class="dv dv6"><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span><i class="med" data-art="mandala" data-stroke="#c8201b"></i><span class="band" data-art="band" data-n="10" data-stroke="#c8201b"></span></div>
+
+<!-- VI · THE PROMISE -->
+<section class="promise" id="promise" data-ch="VI · The promise">
   <div class="pr-in">
     <div class="prhead">
       <p class="kicker reveal">Chapter VI</p>
       <div class="n13 reveal d1">13</div>
       <p class="pm reveal d2">December <b>2026</b></p>
+      <div class="lane" id="lane"><div class="palki" id="palki" data-art="palki"></div><span class="band" data-art="band" data-n="12" data-stroke="#c8201b"></span></div>
     </div>
     <figure class="e e1 reveal"><img src="assets/img/p01.webp" alt="Formal portrait in front of a yellow wall" loading="lazy"><figcaption>No. 01</figcaption></figure>
     <figure class="e e2 reveal d1"><img src="assets/img/p06-t.webp" alt="Looking at each other under a tree" loading="lazy"><figcaption>No. 02</figcaption></figure>
@@ -129,31 +164,49 @@
   </div>
 </section>
 
-<!-- VII · COUNTDOWN -->
-<section class="count" id="count" data-ch="VII · Countdown">
-  <img src="assets/img/p14.webp" alt="" loading="lazy">
+<!-- VII · THE INVITATION -->
+<section class="count" id="count" data-ch="VII · The wedding">
+  <img class="cbg" src="assets/img/p14.webp" alt="" loading="lazy">
   <div class="cshade"></div>
-  <div class="cin">
-    <p class="kicker">Chapter VII</p>
-    <h2>Counting down to<br><em>our wedding</em></h2>
+  <div class="garl g1 sway" data-art="garland" data-w="760" data-n="17" data-sag="46"></div>
+  <div class="garl g2 sway" data-art="garland" data-w="760" data-n="17" data-sag="46"></div>
+  <div class="inv" id="inv" data-corners>
+    <div class="invb" data-art="band" data-n="8" data-stroke="#c8201b"></div>
+    <p class="bn big">শুভ বিবাহ</p>
+    <div class="invm" data-art="mandala" data-stroke="#c8201b"></div>
+    <p class="kicker">Chapter VII · the wedding of</p>
+    <h2>Ayon <em>&amp;</em> Ritu</h2>
+    <p class="cdate">Sunday, 13 December 2026</p>
+    <p class="bn sm">রবিবার, ১৩ ডিসেম্বর ২০২৬</p>
     <div class="cd" id="cd" aria-live="off">
       <div><b id="cd-d">--</b><span>Days</span></div>
       <div><b id="cd-h">--</b><span>Hours</span></div>
       <div><b id="cd-m">--</b><span>Minutes</span></div>
       <div><b id="cd-s">--</b><span>Seconds</span></div>
     </div>
-    <p class="cdate">13 December 2026</p>
+    <div class="dya dl" data-art="diya"></div><div class="dya dr" data-art="diya"></div>
   </div>
 </section>
 
 <!-- GALLERY -->
 <section class="gal" id="gal" data-ch="Gallery">
-  <div class="galhead"><p class="kicker">Every frame</p><h2>The <em>album</em></h2></div>
+  <div class="galhead"><p class="kicker">Every frame</p><h2>The <em>album</em></h2><span class="band" data-art="band" data-n="14" data-stroke="#c9972f"></span></div>
   <div class="masonry" id="masonry"></div>
 </section>
-</main>
 
-<footer><p>Ayon <i>&amp;</i> Ritu</p><small>2 August 2020 — 13 December 2026</small></footer>
+<!-- FINALE -->
+<section class="finale" id="finale" data-ch="Finale">
+  <div class="fin-m" data-art="mandala" data-stroke="#e9c27a"></div>
+  <div class="fin-ph"><img src="assets/img/p18.webp" alt="Ayon and Ritu against a sky of clouds" loading="lazy"></div>
+  <div class="fin-t">
+    <p class="kicker reveal">Six years of love, patience and challenges</p>
+    <h2 class="reveal d1">And now,<br><em>a wedding.</em></h2>
+    <p class="fin-n reveal d2">Ayon <i>&amp;</i> Ritu</p>
+    <p class="fin-d reveal d2">13 December 2026</p>
+    <div class="fin-c reveal d2" data-art="couple" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
 
 <div class="lb" id="lb" hidden>
   <div class="lb-stage" id="lbstage"><img id="lbimg" alt="" draggable="false"></div>
@@ -162,6 +215,7 @@
   <button class="lb-n next" id="lbn" aria-label="Next">&#8250;</button>
   <span class="lb-c" id="lbc"></span>
 </div>
+<script src="js/art.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

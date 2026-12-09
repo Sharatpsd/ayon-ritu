@@ -5,6 +5,7 @@ Interactive love-story website (static HTML/CSS/JS, no build step).
 - `site/` — the website (this is the folder to publish later)
 - `source-photos/` — untouched original photos (01–25; 02 and 04 are smoothed duplicates of 01 and unused)
 - `tools/build_images.py` — makes web images in `site/assets/img/` from the originals (blurs background strangers in 08 and 25)
+- `site/js/art.js` — all illustrations (alpana, garlands, diya, couple, palki, bird, butterfly) generated as SVG in code
 - `tools/shoot.py`, `tools/sheet.py` — dev helpers for screenshots
 
 ## Run locally
