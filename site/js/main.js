@@ -78,7 +78,6 @@ const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(LITE?liteFrame:fr
 addEventListener('scroll',req,{passive:true});
 if(!LITE){addEventListener('resize',()=>{measure();req()});addEventListener('load',()=>{measure();req()});measure();frame()}
 else{
-  matchMedia('(max-width:899px),(max-height:520px)').addEventListener('change',()=>location.reload());
   /* phone: no scroll-driven choreography; simple reveals only */
   ['.ph3','.ftxt','.b5','.pt','.pp','.mirror','.otxt','.imang'].forEach(s=>$$(s).forEach(e=>e.classList.add('reveal')));
 }
@@ -88,13 +87,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   $$('.reveal,.fin-ph').forEach(el=>io.observe(el));
   if(LITE){const t=$('#type');new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting&&!typed){typed=true;typeIt();ob.disconnect()}},{threshold:.6}).observe(t)}
-  /* rotate gate: wait for landscape, then unveil slowly */
-  const root=document.documentElement;
-  if(root.classList.contains('gated')){
-    const un=()=>{if(!root.classList.contains('gated'))return;sessionStorage.setItem('rot','1');root.classList.remove('gated');setTimeout(()=>root.classList.add('go'),500);scrollTo(0,0)};
-    const mq=matchMedia('(orientation:landscape)');mq.addEventListener('change',e=>{if(e.matches)un()});
-    $('#rotskip').onclick=un;
-  }
   const dio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('go');dio.unobserve(en.target)}}),{threshold:.1});
   $$('.draw').forEach(el=>dio.observe(el));
   const lab=$('#chlabel');
@@ -180,4 +172,15 @@ const up2=e=>{P2.delete(e.pointerId);lbs.classList.remove('moving');if(!P2.size)
 lbs.addEventListener('pointerup',up2);lbs.addEventListener('pointercancel',up2);
 lbs.addEventListener('wheel',e=>{e.preventDefault();S.s=clamp(S.s*(e.deltaY<0?1.15:.87),1,5);if(S.s===1){S.x=S.y=0}apply()},{passive:false});
 lbs.addEventListener('click',e=>{if(e.target===lbs&&S.s===1&&Math.abs(sw)<5)close()});
+
+/* loading screen: hide once the opening photo is ready, then start the entrance */
+{const ld=$('#pre'),root=document.documentElement,t0=performance.now();let done=false;
+  const open=()=>{if(done)return;done=true;const wait=Math.max(0,1700-(performance.now()-t0));
+    setTimeout(()=>{ld.classList.add('off');setTimeout(()=>root.classList.add('go'),500)},wait)};
+  const im=$('.frame .a');
+  const ready=new Promise(r=>{if(im.complete)r();else{im.onload=im.onerror=r}});
+  Promise.all([ready,document.fonts?document.fonts.ready:0]).then(open);
+  setTimeout(open,6000);
+  document.body.style.overflow='hidden';setTimeout(()=>document.body.style.overflow='',1900);
+}
 })();

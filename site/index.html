@@ -9,21 +9,13 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Jost:wght@300;400;500&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/p26.webp">
-<script>(function(){var d=document.documentElement,l=matchMedia('(max-width:899px),(max-height:520px)').matches;if(l)d.classList.add('lite');
-var g=l&&matchMedia('(pointer:coarse) and (orientation:portrait)').matches&&!sessionStorage.getItem('rot');d.classList.add(g?'gated':'go')})()</script>
+<script>document.documentElement.classList.add("lite")</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="rot" id="rot" role="dialog" aria-label="Rotate your phone"><div class="rot-m" data-art="mandala" data-stroke="#e9c27a" aria-hidden="true"></div><div class="rot-in">
-  <svg class="rot-ph" viewBox="0 0 120 120" aria-hidden="true"><g class="rot-g"><rect x="40" y="14" width="40" height="76" rx="8" fill="none" stroke="#ffc83d" stroke-width="3"/><circle cx="60" cy="80" r="2.6" fill="#ffc83d"/><path d="M52 22H68" stroke="#ffc83d" stroke-width="2.4" stroke-linecap="round"/></g><path class="rot-ar" d="M18 92C26 108 44 116 62 114M104 34C96 14 78 6 60 8" fill="none" stroke="#e9c27a" stroke-width="2.4" stroke-linecap="round"/></svg>
-  <p class="bn rot-bn">ফোনটি আড়াআড়ি ঘোরান</p>
-  <p class="rot-en">Please rotate your phone</p>
-  <p class="rot-sub">for the best view of our story</p>
-  <div class="mangal" data-art2="mangal" aria-hidden="true"></div>
-  <button class="rot-skip" id="rotskip" type="button">Continue in portrait</button>
-</div></div>
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-m" data-art="mandala" data-stroke="#e9c27a"></div><div class="pre-in"><div class="dya" data-art="diya"></div><p class="pre-n">Ayon <i>&amp;</i> Ritu</p><p class="pre-t">Against All Odds</p><span class="pre-bar"><i></i></span></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="bf" id="bf1" data-art="butterfly" aria-hidden="true"></div>
 <div class="bf" id="bf2" data-art="butterfly" data-c1="#f6a800" data-c2="#c8201b" aria-hidden="true"></div>
@@ -37,7 +29,7 @@ var g=l&&matchMedia('(pointer:coarse) and (orientation:portrait)').matches&&!ses
     <div class="mand-bg" id="mandbg" data-art="mandala" data-stroke="#f4d9a8"></div>
     <div class="garl g1 sway" data-art="garland" data-w="760" data-n="17" data-sag="46"></div>
     <div class="garl g2 sway" data-art="garland" data-w="760" data-n="17" data-sag="46"></div>
-    <p class="itop" id="itop">Against All Odds<span class="bn">ভালোবাসার গল্প</span></p>
+    <p class="itop" id="itop">Against All Odds</p>
     <div class="fwrap" id="fwrap">
       <div class="frame" id="iframe">
         <img class="a" src="assets/img/p26.webp" alt="Ayon and Ritu together, in formal wear against a yellow wall" fetchpriority="high">
@@ -81,7 +73,6 @@ var g=l&&matchMedia('(pointer:coarse) and (orientation:portrait)').matches&&!ses
   <div class="love-in">
     <div class="ltxt">
       <p class="kicker reveal">Chapter II</p>
-      <p class="bnw reveal">ভালোবাসা</p>
       <h2 class="reveal d1">Six years<br>of <em>love.</em></h2>
       <p class="sub reveal d2">Tap or swipe the photos.</p>
       <div class="couple reveal d2" data-art2="couple"></div>
@@ -104,9 +95,8 @@ var g=l&&matchMedia('(pointer:coarse) and (orientation:portrait)').matches&&!ses
   <div class="pat-stage">
     <div class="track" id="track">
       <svg class="thread" id="thread" aria-hidden="true"><path id="threadp" pathLength="1" fill="none" stroke="#f4d9a8" stroke-width="2" stroke-linecap="round"/></svg>
-      <div class="pt intro-t"><p class="kicker">Chapter III</p><p class="bnw">ধৈর্য</p><h2>Six years<br>of <em>patience.</em></h2></div>
+      <div class="pt intro-t"><p class="kicker">Chapter III</p><h2>Six years<br>of <em>patience.</em></h2></div>
       <figure class="pp tall"><img data-par="30" src="assets/img/p11.webp" alt="Selfie by the lake" loading="lazy"></figure>
-      <div class="word" data-par="-60">ধৈর্য</div>
       <figure class="pp wide"><img data-par="40" src="assets/img/p22.webp" alt="Roadside selfie at dusk" loading="lazy"></figure>
       <div class="pt quote"><p>Some things are<br>worth waiting for.</p></div>
       <figure class="pp tall s"><img data-par="30" src="assets/img/p17.webp" alt="Heads together in the park" loading="lazy"></figure>
@@ -183,12 +173,11 @@ var g=l&&matchMedia('(pointer:coarse) and (orientation:portrait)').matches&&!ses
   <div class="inv" id="inv" data-corners>
     <div class="invb" data-art="band" data-n="8" data-stroke="#c8201b"></div>
     <div class="mangal" data-art2="mangal" aria-hidden="true"></div>
-    <p class="bn big">শুভ বিবাহ</p>
+    <p class="invt">Wedding Invitation</p>
     <div class="invm" data-art="mandala" data-stroke="#c8201b"></div>
     <p class="kicker">Chapter VII · the wedding of</p>
     <h2>Ayon <em>&amp;</em> Ritu</h2>
     <p class="cdate">Sunday, 13 December 2026</p>
-    <p class="bn sm">রবিবার, ১৩ ডিসেম্বর ২০২৬</p>
     <div class="cd" id="cd" aria-live="off">
       <div><b id="cd-d">--</b><span>Days</span></div>
       <div><b id="cd-h">--</b><span>Hours</span></div>
